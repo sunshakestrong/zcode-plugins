@@ -12,7 +12,7 @@ explicitly, v3.0 for bipeds and v2.5 for animals (the API's own default, v1.0,
 rigs bipeds only), with animation presets selected
 from the upstream rig model. Retopology v3.0's
 `smart_uv` and standalone `tripo_smart_uv` are distinct billed workflows.
-Fast textures require v3.5; `chat_image_1` is retired.
+Fast textures require v3.5; `chat_image_1` and `chat_image_1.5` are retired.
 
 The plugin runs through the Tripo MCP tools only — there is no CLI path, and
 missing authorization is never a reason to switch to one. PBR stays off unless

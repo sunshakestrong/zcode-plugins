@@ -67,7 +67,7 @@ test('retopology v3 and standalone UV are distinct billed workflows', () => {
   assert.match(decimatePrice, /not_estimated if unavailable/i);
 });
 test('image and texture contracts reject stale advice', () => {
-  assert.match(ref, /chat_image_1` (?:is retired|retired)/);
+  assert.match(ref, /`chat_image_1` and `chat_image_1\.5`\s+are retired/);
   assert.doesNotMatch(ref, /chat_image_1\)|takes either|CLI.*(?:rejects|reject).*fast/);
   assert.match(ref, /banana2/);
   assert.match(ref, /fast/);
@@ -122,7 +122,7 @@ test('image sizes follow each model rather than a universal default', () => {
   assert.deepEqual(tokens(row('banana_pro')), ['1K', '2K', '4K', 'WxH']);
   assert.deepEqual(tokens(row('seedream_v4')), ['2K', '4K', 'WxH']);
   assert.deepEqual(tokens(row('seedream_v5')), ['2K', '3K', 'WxH']);
-  assert.deepEqual(tokens(row('chat_image_1.5')), ['1024x1024', '1024x1536', '1536x1024', 'auto']);
+  assert.ok(!ref.includes('| `chat_image_1.5` |'), 'retired chat_image_1.5 keeps no size row');
   for (const model of ['chat_image_2', 'chat_image_2.5_flare', 'chat_image_2.5_sunburst']) {
     assert.deepEqual(tokens(row(model)), ['auto', 'WxH']);
     for (const rule of ['3840', '16', '3', '655360', '8294400']) assert.ok(row(model).includes(rule));
